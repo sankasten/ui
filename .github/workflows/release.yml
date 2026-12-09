@@ -1,8 +1,10 @@
-# Publishes @sankasten/ui to npm from a v<version> tag. No npm token exists: the publish job proves
-# its identity with GitHub's short-lived OIDC token, which npm accepts only from this repo, this file
-# and the npm-release environment (npm trusted publishing), and npm attaches provenance to the
-# version. The environment waits for the maintainer's approval and accepts only v* tags, and the
-# publish job installs no dependencies, so no third-party code runs where the OIDC token is held.
+# Stages @sankasten/ui on npm from a v<version> tag. No npm token exists: the job proves its identity
+# with GitHub's short-lived OIDC token, which npm accepts only from this repo, this file and the
+# npm-release environment (npm trusted publishing), and npm attaches provenance to the version. Two
+# approvals guard a release: the environment waits for the maintainer before the job can get the
+# token, and the trusted publisher may only stage, so the version stays private until the maintainer
+# approves it on npmjs.com with 2FA. The job installs no dependencies, so no third-party code runs
+# where the OIDC token is held.
 name: release
 
 on:
@@ -47,9 +49,10 @@ jobs:
           version="$(node -p "require('./package.json').version")"
           [ "$TAG" = "v$version" ] || { echo "release: tag $TAG does not match package.json version $version"; exit 1; }
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "release: $TAG is not on main"; exit 1; }
-          # Trusted publishing needs npm 11.5.1 or later, which the pinned Node bundles.
-          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)" "$(npm --version)" \
-            || { echo "release: npm $(npm --version) is older than 11.5.1"; exit 1; }
+          # Staged publishing needs npm 11.15.0 or later; Node 24.22.2 bundles 11.19.1.
+          node -e "const [a,b]=process.argv[1].split('.').map(Number); process.exit(a>11||(a===11&&b>=15)?0:1)" "$(npm --version)" \
+            || { echo "release: npm $(npm --version) is older than 11.15.0"; exit 1; }
 
-      - name: Publish
-        run: npm publish --provenance --access public --ignore-scripts
+      # The staged version waits for approval in npmjs.com > Staged Packages, or npm stage approve <id>.
+      - name: Stage
+        run: npm stage publish --provenance --access public --ignore-scripts

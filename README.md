@@ -30,7 +30,7 @@ npm run build      # the static documentation site into dist/
 
 ## Release
 
-Versions are published only by the release workflow, from a `v<version>` tag that matches `package.json`, after the maintainer approves the run. Each one carries npm provenance, which `npm audit signatures` verifies.
+Versions are staged only by the release workflow, from a `v<version>` tag that matches `package.json`, after the maintainer approves the run, and go public only when the maintainer approves the staged version on npm with 2FA. Each one carries npm provenance, which `npm audit signatures` verifies.
 
 ## License
 
