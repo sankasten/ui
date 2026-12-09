@@ -1,0 +1,43 @@
+# Verifies every push to main and every pull request, and is called by release.yml on a release tag.
+# It runs with read-only access and no secrets, so a fork's pull request can run it safely. Never add
+# a pull_request_target or workflow_run trigger: those run with the base repo's access.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No dependency cache: a cache written by one ref can be restored by another.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.2
+          package-manager-cache: false
+
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Package contents
+        run: node scripts/check-package.mjs
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Typecheck and build the site
+        run: npm run build
