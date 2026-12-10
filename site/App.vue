@@ -71,7 +71,10 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHash))
 <template>
   <div class="site">
     <nav class="nav" aria-label="Sections">
-      <p class="brand">Sankasten</p>
+      <div class="brand">
+        <img class="brand-icon" :src="'./icon.svg'" alt="" width="24" height="24" />
+        <p class="brand-name">Sankasten</p>
+      </div>
       <div v-for="group in groups" :key="group.title" class="nav-group">
         <p class="nav-title">{{ group.title }}</p>
         <AppNavItem
@@ -118,7 +121,21 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHash))
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   padding: 0 var(--space-2);
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-name {
   color: var(--color-fg-accent);
   font-family: var(--font-display);
   font-size: var(--text-lg);

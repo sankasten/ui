@@ -3,7 +3,10 @@
 
 <template>
   <section id="overview" class="section">
-    <h2>Sankasten</h2>
+    <div class="overview-brand">
+      <img class="overview-icon" :src="'./icon.svg'" alt="" width="40" height="40" />
+      <h2>Sankasten</h2>
+    </div>
     <p class="lead">
       A dark, calm design system for tools people keep open all day: design tokens, the shared
       control styles, an icon set and the Vue 3 components built on them. This site is the reference
@@ -49,6 +52,24 @@ import { AppButton, AppIconButton, AppInput } from 'sankasten'</code></pre>
 </template>
 
 <style scoped>
+.overview-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.overview-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+  display: block;
+}
+
+.overview-brand h2 {
+  font-size: var(--text-2xl);
+}
+
 h3 {
   font-size: var(--text-lg);
 }
