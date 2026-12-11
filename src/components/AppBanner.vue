@@ -65,9 +65,9 @@ const icon = computed((): AppIconName => (props.tone === 'info' ? 'info' : 'warn
 }
 
 .tone-warning {
-  --banner-tint: var(--color-amber-muted);
-  --ghost-hover: color-mix(in srgb, var(--color-amber) 22%, transparent);
-  border-color: var(--color-amber-dim);
+  --banner-tint: color-mix(in oklab, var(--color-amber-dim) 9%, transparent);
+  --ghost-hover: color-mix(in srgb, var(--color-amber-dim) 20%, transparent);
+  border-color: color-mix(in oklab, var(--color-amber-dim) 38%, transparent);
 }
 
 .tone-info {
@@ -92,7 +92,7 @@ const icon = computed((): AppIconName => (props.tone === 'info' ? 'info' : 'warn
 }
 
 .tone-warning .banner-icon {
-  color: var(--color-warning);
+  color: var(--color-amber-dim);
 }
 
 .tone-info .banner-icon {
